@@ -37,6 +37,34 @@ the source:
 
 Version and compatibility policy: [docs/versioning.md](docs/versioning.md).
 
+## In the Claude app
+
+FlightPlan also works where there is no repo and no terminal. Add it to
+Claude, Cowork, or Claude Desktop as a custom connector:
+
+1. In Claude, open **Customize**, then **Connectors**. Select **Add**, then
+   **Add custom connector**.
+2. Name it `FlightPlan` and enter this address:
+   `https://api.getflightplan.com/mcp`
+3. Keep the settings that Claude detects, add the connector, and sign in. You
+   pick a default Project. The connection can use every Project you can
+   reach.
+
+[This link](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=FlightPlan&connectorUrl=https%3A%2F%2Fapi.getflightplan.com%2Fmcp)
+opens the dialog with the name and the address filled in. On a Team or
+Enterprise plan, an owner adds the connector first, and then each member
+connects.
+
+Then work as usual. Before a task, the assistant files the plan and tells you
+in one line what else is in flight. To check the connection, ask: "What is in
+flight on FlightPlan?"
+
+The connector has no file paths, so the advisory compares work by its summary.
+It also sees the coding work that agents filed on the same Project's
+repositories. The service receives only what the assistant puts in a tool
+call: a summary, a title, and an outcome, plus the search words when it looks
+for past work.
+
 ## How it works
 
 1. **File the work.** Before editing, an agent declares its task and the files
@@ -211,9 +239,13 @@ contents are never uploaded. Everything the registry knows, it learns as a
 byproduct of your agents' work.
 
 The details — what never leaves, and what is stored where — are in
-[docs/data-flow.md](docs/data-flow.md). Vulnerability reporting:
-[SECURITY.md](SECURITY.md).
+[docs/data-flow.md](docs/data-flow.md). The privacy policy of the hosted
+service is at
+[getflightplan.com/privacy.html](https://getflightplan.com/privacy.html).
+Vulnerability reporting: [SECURITY.md](SECURITY.md).
 
 ## License
 
 Apache-2.0
+
+<!-- mcp-name: com.getflightplan/flightplan -->

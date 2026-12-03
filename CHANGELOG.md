@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.19.4] - 2026-12-03
+
+### Added
+- The README now says how to add FlightPlan to the Claude app: the
+  connector address, the steps, and a link that opens Claude's dialog with
+  the address filled in. Before, the README covered only repos.
+- `server.json`, the listing for the official MCP Registry. It names the
+  PyPI package and the hosted connector. The README carries the marker
+  that the registry uses to check who owns the package.
+- The README's Data section now links to the privacy policy of the hosted
+  service.
+
 ## [0.19.3] - 2026-12-03
 
 ### Added
@@ -401,7 +413,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Before PyPI, install with
   `uvx --from git+https://github.com/sledmonkey/getflightplan getflightplan install`.
 
-[Unreleased]: https://github.com/sledmonkey/getflightplan/compare/v0.19.3...HEAD
+[Unreleased]: https://github.com/sledmonkey/getflightplan/compare/v0.19.4...HEAD
+[0.19.4]: https://github.com/sledmonkey/getflightplan/compare/v0.19.3...v0.19.4
 [0.19.3]: https://github.com/sledmonkey/getflightplan/compare/v0.19.1...v0.19.3
 [0.19.1]: https://github.com/sledmonkey/getflightplan/compare/v0.19.0...v0.19.1
 [0.19.0]: https://github.com/sledmonkey/getflightplan/compare/v0.17.2...v0.19.0
