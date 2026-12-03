@@ -379,7 +379,18 @@ def run_browser(url: str, verifier: str, challenge: str, sleep=time.sleep) -> in
 # CLI
 # --------------------------------------------------------------------------- #
 
-def register_mcp(url: str, source: str = install.PACKAGE_SOURCE) -> None:
+# Printed one time: at the end of the first login on a machine, when an agent
+# was registered. It says what to expect and gives the user no task. The
+# check question is a read, so it leaves no test record.
+FIRST_USE = (
+    "From here, work as usual.\n"
+    "  Before a task, your agent files the plan and checks what is in flight.\n"
+    "  It tells you when other work overlaps, yours or a teammate's.\n"
+    '  To check the connection, ask your agent: "What is in flight on FlightPlan?"'
+)
+
+
+def register_mcp(url: str, source: str = install.PACKAGE_SOURCE) -> bool:
     """Finish the MCP registration, right after the credential is stored.
 
     Install cannot register while the machine has no credential. The login is
@@ -388,7 +399,7 @@ def register_mcp(url: str, source: str = install.PACKAGE_SOURCE) -> None:
     from the env file only (decision 72315903); agents not on the machine are
     skipped inside the registrar (no binary on PATH — for Cursor, no ~/.cursor
     directory). Nothing here may fail the login: every error becomes one
-    printed line.
+    printed line. Returns True when a registration changed.
     """
     try:
         if install._register_agents(
@@ -396,8 +407,10 @@ def register_mcp(url: str, source: str = install.PACKAGE_SOURCE) -> None:
         ):
             print("  →    start a new agent session in this repo to pick up "
                   "the registration.")
+            return True
     except Exception as err:
         print(f"FlightPlan could not set up the MCP registration ({err}).")
+    return False
 
 
 def find_repository(url: str, *, headless: bool, sleep=time.sleep) -> None:
@@ -443,6 +456,8 @@ def main(argv: list[str] | None = None, *, sleep=time.sleep) -> int:
     args = parser.parse_args(argv)
 
     url = resolve_url(args.url)
+    # Read before the flow: the login replaces the stored credential.
+    first = stored_credential_id() is None
     verifier, challenge = pkce_pair()
     flow = run_headless if args.headless else run_browser
     try:
@@ -452,9 +467,11 @@ def main(argv: list[str] | None = None, *, sleep=time.sleep) -> int:
         return 1
 
     if code == 0:
-        register_mcp(url, source=args.source)
+        registered = register_mcp(url, source=args.source)
         if not args.no_register:
             find_repository(url, headless=args.headless, sleep=sleep)
+        if first and registered:
+            print(f"\n{FIRST_USE}")
     return code
 
 
