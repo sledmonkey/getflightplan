@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+- The first `getflightplan login` on a machine now ends with four lines
+  that say what to expect: work as usual, and your agent files the plan
+  and tells you when work overlaps. It also gives one question that checks
+  the connection: "What is in flight on FlightPlan?"
+
 ## [0.19.1] - 2026-11-11
 
 ### Changed

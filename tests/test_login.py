@@ -517,8 +517,57 @@ def test_register_mcp_failure_cannot_fail_the_login(monkeypatch, capsys):
         raise RuntimeError("mcp add exploded")
 
     monkeypatch.setattr(install, "_register_agents", boom)
-    login.register_mcp("https://example.test")
+    assert login.register_mcp("https://example.test") is False
     assert "could not set up the MCP registration" in capsys.readouterr().out
+
+
+def _login_once(monkeypatch, *, registered: bool) -> None:
+    """One good browser login, with the two later steps stubbed."""
+    server, url = stub_service({
+        "/auth/device": lambda body: (200, {"token": _FAKE_TOKEN}),
+    })
+    monkeypatch.setenv("FLIGHTPLAN_URL", url)
+    monkeypatch.setattr(login.webbrowser, "open", _browser_that_approves({}))
+    monkeypatch.setattr(login, "register_mcp", lambda u, source: registered)
+    monkeypatch.setattr(
+        login, "find_repository",
+        lambda u, *, headless, sleep: print("the repository check"),
+    )
+    try:
+        assert login.main([]) == 0
+    finally:
+        server.shutdown()
+
+
+def test_first_login_says_what_to_expect(tmp_path, monkeypatch, capsys):
+    """The first login on a machine ends with the first-use message: what the
+    agent does, and one question that checks the connection. No task."""
+    _home(tmp_path, monkeypatch)
+    _login_once(monkeypatch, registered=True)
+    out = capsys.readouterr().out
+    assert out.rstrip().endswith(login.FIRST_USE)
+    assert f"\n\n{login.FIRST_USE}" in out  # a blank line sets it apart
+    assert out.index("the repository check") < out.index(login.FIRST_USE)
+    assert "work as usual" in login.FIRST_USE
+    assert '"What is in flight on FlightPlan?"' in login.FIRST_USE
+
+
+def test_a_later_login_does_not_repeat_the_first_use_message(
+    tmp_path, monkeypatch, capsys,
+):
+    _home(tmp_path, monkeypatch)
+    install._write_key_file("flpd_0123abcd_secret")
+    _login_once(monkeypatch, registered=True)
+    assert login.FIRST_USE not in capsys.readouterr().out
+
+
+def test_no_registered_agent_means_no_first_use_message(
+    tmp_path, monkeypatch, capsys,
+):
+    """With no agent on the machine, nothing files a plan, so say nothing."""
+    _home(tmp_path, monkeypatch)
+    _login_once(monkeypatch, registered=False)
+    assert login.FIRST_USE not in capsys.readouterr().out
 
 
 def test_login_source_flag_reaches_registration(tmp_path, monkeypatch):
