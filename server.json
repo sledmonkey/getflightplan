@@ -3,7 +3,7 @@
   "name": "com.getflightplan/flightplan",
   "title": "FlightPlan",
   "description": "Agents file a plan before work, see what is in flight, and record what changed and why.",
-  "version": "0.19.3",
+  "version": "0.19.4",
   "websiteUrl": "https://getflightplan.com",
   "repository": {
     "url": "https://github.com/sledmonkey/getflightplan",
@@ -14,7 +14,7 @@
     {
       "registryType": "pypi",
       "identifier": "getflightplan",
-      "version": "0.19.3",
+      "version": "0.19.4",
       "runtimeHint": "uvx",
       "transport": { "type": "stdio" },
       "packageArguments": [
