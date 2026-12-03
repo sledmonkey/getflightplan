@@ -6,6 +6,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+## [0.19.3] - 2026-12-03
+
 ### Added
 - The first `getflightplan login` on a machine now ends with four lines
   that say what to expect: work as usual, and your agent files the plan
@@ -399,7 +401,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Before PyPI, install with
   `uvx --from git+https://github.com/sledmonkey/getflightplan getflightplan install`.
 
-[Unreleased]: https://github.com/sledmonkey/getflightplan/compare/v0.19.1...HEAD
+[Unreleased]: https://github.com/sledmonkey/getflightplan/compare/v0.19.3...HEAD
+[0.19.3]: https://github.com/sledmonkey/getflightplan/compare/v0.19.1...v0.19.3
 [0.19.1]: https://github.com/sledmonkey/getflightplan/compare/v0.19.0...v0.19.1
 [0.19.0]: https://github.com/sledmonkey/getflightplan/compare/v0.17.2...v0.19.0
 [0.17.2]: https://github.com/sledmonkey/getflightplan/compare/v0.17.1...v0.17.2
