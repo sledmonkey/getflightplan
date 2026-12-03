@@ -55,6 +55,7 @@ include = [
     "NOTICE",
     "CHANGELOG.md",
     "pyproject.toml",
+    "server.json",
 ]
 exclude = [
     "CLAUDE.md",

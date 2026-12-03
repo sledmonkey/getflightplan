@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.getflightplan/flightplan",
+  "title": "FlightPlan",
+  "description": "Agents file a plan before work, see what is in flight, and record what changed and why.",
+  "version": "0.19.3",
+  "websiteUrl": "https://getflightplan.com",
+  "repository": {
+    "url": "https://github.com/sledmonkey/getflightplan",
+    "source": "github",
+    "id": "1316483279"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "getflightplan",
+      "version": "0.19.3",
+      "runtimeHint": "uvx",
+      "transport": { "type": "stdio" },
+      "packageArguments": [
+        { "type": "positional", "value": "mcp" }
+      ],
+      "environmentVariables": [
+        {
+          "name": "FLIGHTPLAN_API_KEY",
+          "description": "Your FlightPlan credential. `uvx getflightplan login` creates one and stores it in ~/.config/flightplan/env.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    { "type": "streamable-http", "url": "https://api.getflightplan.com/mcp" }
+  ]
+}
