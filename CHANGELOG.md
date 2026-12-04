@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Changed
+- The README's Claude app section now gives one line to add to your
+  instructions for Claude. The Claude app does not always file a plan by
+  itself, and the README said that it did.
+
 ## [0.19.4] - 2026-12-03
 
 ### Added
