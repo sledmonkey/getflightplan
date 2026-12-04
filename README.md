@@ -55,9 +55,15 @@ opens the dialog with the name and the address filled in. On a Team or
 Enterprise plan, an owner adds the connector first, and then each member
 connects.
 
-Then work as usual. Before a task, the assistant files the plan and tells you
-in one line what else is in flight. To check the connection, ask: "What is in
-flight on FlightPlan?"
+To check the connection, ask: "What is in flight on FlightPlan?"
+
+Claude decides when to use a connector, so it does not always file a plan by
+itself. To make it a habit, add this line to your instructions for Claude
+(**Settings**, then **Your Claude**, then **Instructions**):
+
+```text
+Before non-trivial work, file a plan on FlightPlan and tell me in one line what else is in flight. When the work is done, record the outcome.
+```
 
 The connector has no file paths, so the advisory compares work by its summary.
 It also sees the coding work that agents filed on the same Project's
